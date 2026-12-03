@@ -29,6 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate
     private var statusItem: NSStatusItem!
     private let menu = NSMenu()
     private let stableBrightness = StableBrightnessController()
+    private let hidIdleTime = HIDIdleTimeMonitor()
     private var stableTimer: Timer?
     private var wasTurnedOffForIdle = false
     private var isCalibrating = false
@@ -323,6 +324,7 @@ private extension AppDelegate
                 eventType: $0
             )
         }.min() ?? .infinity
+        idleSeconds = min(idleSeconds, hidIdleTime.idleSeconds)
 
         if let idleGraceStartedAt
         {
