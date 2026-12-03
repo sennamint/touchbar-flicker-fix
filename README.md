@@ -59,7 +59,8 @@ Click the app icon in the menu bar to choose a mode:
   brightness. This is the default mode.
 - **Turn Touch Bar Off:** switches the Touch Bar off completely.
 - **Turn Off After:** chooses an inactivity timeout of 15 seconds, 30 seconds,
-  45 seconds, one minute, two minutes or never. The default is 45 seconds.
+  45 seconds, one minute, two minutes or never. The default is 45 seconds. The
+  Touch Bar wakes again from keyboard, mouse, trackpad or Touch Bar activity.
 - **Calibrate…:** guides you through progressively lower levels. Mark each level
   as stable or flickering; the app saves the lowest stable result with a 40%
   safety margin, but never below `0.25`. The inactivity timeout is suspended
@@ -108,6 +109,9 @@ The app uses private macOS frameworks:
   zero-second transition so the panel does not fade through unstable levels.
 - `DFRFoundation.framework` provides the Touch Bar display identifier and status
   notifications used to reapply the active mode when macOS changes the bar.
+- `IOHIDSystem` provides the global input-idle time. Unlike ordinary keyboard
+  and pointer events, it also records a tap on a powered-off Touch Bar, allowing
+  that tap to wake the display without observing its position or content.
 
 ## Compatibility and limitations
 
